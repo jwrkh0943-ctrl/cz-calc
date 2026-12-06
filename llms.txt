@@ -2,7 +2,7 @@
 
 > Česká kalkulačka, která porovná paušální daň (2027: 9 661 / 16 745 / 27 139 Kč měsíčně) s běžným režimem a výdajovými paušály 80, 60 a 40 % z příjmů. Počítá daň 15/23 %, slevu na poplatníka 30 840 Kč, slevu na manželku 24 840 Kč, daňové zvýhodnění na děti, sociální pojištění 29,2 % z 55 % a zdravotní 13,5 % z 50 %. Vše běží v prohlížeči, bez registrace.
 
-- Kanonická URL: https://jwrkh0943-ctrl.github.io/cz-calc/
+- Kanonická URL: https://rulecalc.io/cz-calc/
 - Jazyk: cs-CZ
 - Ověřeno: 6. prosince 2026 (Finanční správa, ČSSZ, zákon č. 586/1992 Sb.)
 - Provozovatel: Paušál Lab, kontakt jwrkh0943@gmail.com

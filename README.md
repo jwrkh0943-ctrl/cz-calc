@@ -2,7 +2,7 @@
 
 Czech calculator: **paušální daň vs. výdajové paušály** (2026 and 2027).
 
-Live: https://jwrkh0943-ctrl.github.io/cz-calc/
+Live: https://rulecalc.io/cz-calc/
 
 - `index.html` — page with the calculator (cs-CZ, browser-only, no data sent)
 - `calc.js` — calculation engine, exposes `window.CZCalc` (`compute`, `bandFor`, `YEARS`)
