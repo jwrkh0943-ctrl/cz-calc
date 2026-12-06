@@ -1,0 +1,22 @@
+# Paušál Lab — Paušální daň vs. výdajové paušály (ČR)
+
+> Česká kalkulačka, která porovná paušální daň (2027: 9 661 / 16 745 / 27 139 Kč měsíčně) s běžným režimem a výdajovými paušály 80, 60 a 40 % z příjmů. Počítá daň 15/23 %, slevu na poplatníka 30 840 Kč, slevu na manželku 24 840 Kč, daňové zvýhodnění na děti, sociální pojištění 29,2 % z 55 % a zdravotní 13,5 % z 50 %. Vše běží v prohlížeči, bez registrace.
+
+- Kanonická URL: https://jwrkh0943-ctrl.github.io/cz-calc/
+- Jazyk: cs-CZ
+- Ověřeno: 6. prosince 2026 (Finanční správa, ČSSZ, zákon č. 586/1992 Sb.)
+- Provozovatel: Paušál Lab, kontakt jwrkh0943@gmail.com
+
+## Co nástroj umí
+
+- Určí pásmo paušálního režimu podle obratu a druhu činnosti (80/60/40 %).
+- Spočítá daň, sociální a zdravotní pojistné pro oba režimy a rozdíl za rok i za měsíc.
+- Zohlední děti, manželku bez příjmu, plátcovství DPH a příjmy ze zaměstnání.
+- Ukáže přehlednou tabulku podle výše obratu a termíny: přihlášení do 10. ledna.
+
+## Klíčové částky 2027
+
+- Paušální daň: I. pásmo 9 661 Kč, II. 16 745 Kč, III. 27 139 Kč měsíčně.
+- Minimální sociální záloha 5 281 Kč, zdravotní 3 488 Kč měsíčně.
+- Hranice 23 % sazby 1 859 868 Kč, sleva na poplatníka 30 840 Kč.
+- Stropy výdajových paušálů: 1 600 000 / 1 200 000 / 800 000 Kč.
