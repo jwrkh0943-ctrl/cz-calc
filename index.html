@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="cs-CZ" data-site="cz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paušální daň 2027 vs. výdajové paušály — kalkulačka, co se vyplatí</title>
+<meta name="description" content="Spočítejte, zda se vám v roce 2027 vyplatí paušální daň (9 661 / 16 745 / 27 139 Kč měsíčně), nebo výdajové paušály 80, 60 a 40 %. Daň, sociální a zdravotní pojištění, sleva 30 840 Kč, děti i manželka. Bez registrace, počítá v prohlížeči.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/cz-calc/">
+<link rel="alternate" hreflang="cs-CZ" href="https://jwrkh0943-ctrl.github.io/cz-calc/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#11457e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paušál Lab">
+<meta property="og:title" content="Paušální daň 2027 vs. výdajové paušály: co se vyplatí">
+<meta property="og:description" content="Pevná paušální daň 9 661 Kč měsíčně, nebo 60 % výdajů a sleva na děti? Zadejte obrat a uvidíte rozdíl v korunách i s pojistným.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/cz-calc/">
+<meta property="og:locale" content="cs_CZ">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311457e'/%3E%3Ctext x='32' y='44' font-size='26' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3EK%C4%8D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+  :root{--brand:#11457e;--brand-dark:#0d3763;--brand-soft:#eaf1f8;--accent:#c8102e;--accent-soft:#fdecef}
+  @media (prefers-color-scheme: dark){:root{--brand:#8db6e8;--brand-dark:#6f9ed6;--brand-soft:#101d2c;--accent:#ff8a9a;--accent-soft:#2b1218}}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+  .badge b{color:var(--brand);font-weight:800}
+  .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+  @media(max-width:640px){.cmp{grid-template-columns:1fr}}
+  .cmp-card{border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:var(--card)}
+  .cmp-card.win{border-color:color-mix(in srgb,var(--brand) 45%,transparent);background:var(--brand-soft)}
+  .cmp-card .cap{font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+  .cmp-card .val{font-size:clamp(21px,3.2vw,27px);font-weight:820;letter-spacing:-.03em;margin-top:3px;font-variant-numeric:tabular-nums}
+  .cmp-card .sub{font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.5}
+  .cmp-card.win .val{color:var(--brand)}
+  .pill-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-2)}
+  .pill.ok{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 30%,transparent);color:var(--good)}
+  .pill.no{background:var(--warn-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent);color:var(--warn)}
+  .radio-row{display:grid;gap:7px;margin-top:2px}
+  .radio-opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line-strong);border-radius:11px;padding:9px 11px;background:var(--card-2);cursor:pointer;font-size:13px;color:var(--ink-2);line-height:1.45}
+  .radio-opt input{margin:3px 0 0;accent-color:var(--brand);flex:0 0 auto;width:16px;height:16px}
+  .radio-opt b{display:block;font-size:13.4px;color:var(--ink)}
+  .radio-opt small{color:var(--sub);font-size:11.8px}
+  .radio-opt:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+  .step{display:flex;gap:12px;margin:14px 0}
+  .step .n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13.5px;font-weight:800}
+  .step .tx{font-size:14.4px;color:var(--ink-2);line-height:1.6}
+  .step .tx b{color:var(--ink)}
+  .deadline{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);color:var(--accent);font-weight:800;border-radius:10px;padding:8px 13px;font-size:15px}
+  .srctbl td small{color:var(--sub)}
+  .sens-row-cur td{background:var(--brand-soft);font-weight:750}
+  #calcNote{display:block}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Paušální daň vs. výdajové paušály — kalkulačka 2027",
+  "url":"https://jwrkh0943-ctrl.github.io/cz-calc/",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Any browser",
+  "inLanguage":"cs-CZ",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"CZK"},
+  "description":"Porovná paušální daň pro rok 2027 (I. pásmo 9 661 Kč, II. 16 745 Kč, III. 27 139 Kč měsíčně) s výdajovými paušály 80, 60 a 40 % z příjmů, včetně daně z příjmů 15/23 %, slevy na poplatníka 30 840 Kč, slevy na manželku, daňového zvýhodnění na děti, sociálního pojištění 29,2 % z 55 % a zdravotního pojištění 13,5 % z 50 %.",
+  "featureList":[
+    "Paušální daň 2027: 9 661 / 16 745 / 27 139 Kč měsíčně podle pásma",
+    "Výdajové paušály 80, 60 a 40 % se stropy 1 600 000, 1 200 000 a 800 000 Kč",
+    "Daň z příjmů 15 % a 23 % nad 1 859 868 Kč, sleva na poplatníka 30 840 Kč",
+    "Sociální pojištění 29,2 % z 55 % zisku, minimum 5 281 Kč měsíčně",
+    "Zdravotní pojištění 13,5 % z 50 % zisku, minimum 3 488 Kč měsíčně",
+    "Daňové zvýhodnění na děti a daňový bonus, sleva na manželku",
+    "Kontrola podmínek paušálního režimu: plátce DPH, zaměstnání, limit 2 000 000 Kč"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Paušál Lab","item":"https://jwrkh0943-ctrl.github.io/cz-calc/"},
+    {"@type":"ListItem","position":2,"name":"Paušální daň vs. výdajové paušály","item":"https://jwrkh0943-ctrl.github.io/cz-calc/"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Kolik činí paušální daň v roce 2027?","acceptedAnswer":{"@type":"Answer","text":"V roce 2027 se platí 9 661 Kč měsíčně v I. pásmu, 16 745 Kč ve II. pásmu a 27 139 Kč ve III. pásmu. V I. pásmu je z toho 100 Kč daň z příjmů, 6 073 Kč důchodové pojištění a 3 488 Kč zdravotní pojištění. Za rok to je 115 932, 200 940 a 325 668 Kč a záloha je splatná do 20. dne každého měsíce."}},
+    {"@type":"Question","name":"Do kdy se musím do paušálního režimu přihlásit?","acceptedAnswer":{"@type":"Answer","text":"Oznámení o vstupu do paušálního režimu se podává do 10. ledna zdaňovacího období, na které chcete režim použít — pro rok 2027 tedy do 10. ledna 2027. Do stejného data se podává i oznámení o změně pásma. Kdo teprve začíná podnikat, podává oznámení nejpozději v den zahájení činnosti."}},
+    {"@type":"Question","name":"Můžu v paušálním režimu uplatnit slevu na děti nebo na manželku?","acceptedAnswer":{"@type":"Answer","text":"Ne. Poplatník, jehož daň je rovna paušální dani, nemůže uplatnit slevu na poplatníka, slevu na manželku, daňové zvýhodnění na děti ani daňový bonus a nepodává ani daňové přiznání. U rodin s dětmi se proto výdajové paušály často vyplatí víc, i když je paušální daň sama o sobě jednodušší."}},
+    {"@type":"Question","name":"Může být plátce DPH v paušálním režimu?","acceptedAnswer":{"@type":"Answer","text":"Ne. Podmínkou paušálního režimu je, že poplatník není plátcem DPH a nemá registrační povinnost k DPH (s výjimkou identifikované osoby). Obrat nad 2 000 000 Kč za 12 po sobě jdoucích měsíců zakládá povinnost registrovat se k DPH, proto je paušální režim dostupný jen do rozhodných příjmů 2 000 000 Kč."}},
+    {"@type":"Question","name":"Vyplatí se paušální daň, když mám vysoké skutečné výdaje?","acceptedAnswer":{"@type":"Answer","text":"Většinou ne. Paušální daň platíte bez ohledu na výši příjmů a výdajů. Kdo má skutečné náklady vyšší než výdajový paušál, může si je uplatnit v daňové evidenci a základ daně mu vyjde nižší; kalkulačka počítá s výdajovým paušálem, tedy s nejvyšší možnou výší výdajů bez dokladování."}},
+    {"@type":"Question","name":"Jak vysoké jsou výdajové paušály a jejich stropy?","acceptedAnswer":{"@type":"Answer","text":"80 % z příjmů ze zemědělství, lesnictví a řemeslných živností, nejvýše 1 600 000 Kč. 60 % z ostatního živnostenského podnikání, nejvýše 1 200 000 Kč. 40 % z jiných příjmů ze samostatné činnosti, například svobodných povolání a autorských práv, nejvýše 800 000 Kč. Stropy i procenta platí stejně pro rok 2026 a 2027."}},
+    {"@type":"Question","name":"Jak se počítá sociální a zdravotní pojištění u výdajových paušálů?","acceptedAnswer":{"@type":"Answer","text":"Sociální pojištění je 29,2 % z 55 % dílčího základu daně, minimálně 5 281 Kč měsíčně (63 372 Kč ročně) a nejvýše z vyměřovacího základu 2 479 824 Kč ročně. Zdravotní pojištění je 13,5 % z 50 % základu, minimálně 3 488 Kč měsíčně (41 856 Kč ročně) a bez horního stropu."}},
+    {"@type":"Question","name":"Co se stane, když překročím příjmy zvoleného pásma?","acceptedAnswer":{"@type":"Answer","text":"Paušální režim skončí uplynutím zdaňovacího období, ve kterém jste rozhodné příjmy překročili, a musíte podat daňové přiznání. Pokud jste ale zůstali pod limitem vyššího pásma, můžete do 10. ledna následujícího roku podat oznámení o jiné výši paušální daně a doplatit rozdíl — daň pak zůstane paušální."}},
+    {"@type":"Question","name":"Musím v paušálním režimu podávat přiznání a přehledy?","acceptedAnswer":{"@type":"Answer","text":"Ne. Když jsou splněny všechny podmínky, je daň rovna paušální dani, nepodává se daňové přiznání ani přehledy pro ČSSZ a zdravotní pojišťovnu a nic se nedoplácí. Vedete jen záznamy o příjmech, abyste prokázali výši rozhodných příjmů pro zvolené pásmo."}},
+    {"@type":"Question","name":"Proč se v roce 2026 měnila výše I. pásma?","acceptedAnswer":{"@type":"Answer","text":"Novela zákona o pojistném na sociální zabezpečení vrátila od 1. července 2026 minimální vyměřovací základ z 40 % na 35 % průměrné mzdy, a to zpětně od 1. ledna 2026. Záloha v I. pásmu klesla z 9 984 Kč na 9 162 Kč měsíčně a zaplatili jste-li vyšší zálohy, vznikl přeplatek 4 932 Kč, o který šlo snížit červencovou nebo jinou zálohu."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calc">Přejít na kalkulačku</a>
+
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="./"><span class="brand-mark">Kč</span><span class="full">Paušál Lab</span></a>
+    <nav class="nav" aria-label="Hlavní navigace">
+      <a href="#calc" aria-current="page">Kalkulačka</a>
+      <a href="#pravidla" class="opt">Pravidla</a>
+      <a href="#terminy" class="opt">Termíny</a>
+      <a href="#faq">FAQ</a>
+      <a href="#zdroje" class="opt">Zdroje</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span>Česko · ověřeno 6. prosince 2026</span>
+    <h1>Paušální daň, nebo výdajové paušály? <span class="hl">Spočítejte</span>, co vám zbude v roce 2027.</h1>
+    <p class="lede">Paušální daň je <b>9 661 Kč měsíčně</b> v I. pásmu a platíte ji, ať vyděláte cokoli. V paušálním režimu ale nemáte nárok na slevu 30 840 Kč, na manželku ani na děti. Výdajové paušály 80, 60 a 40 % z příjmů proto u rodin a vyšších příjmů často nechají víc. Zadejte obrat a uvidíte rozdíl v korunách — včetně sociálního a zdravotního pojistného.</p>
+    <div class="hero-meta">
+      <span>✅ Ověřeno proti Finanční správě, ČSSZ a zákonům (6. 12. 2026)</span>
+      <span>🔒 Počítá v prohlížeči, nic neodesílá</span>
+      <span>🇨🇿 Částky 2026 i 2027</span>
+    </div>
+    <div class="badge-row">
+      <span class="badge">2027 · I. pásmo <b>9 661 Kč</b>/měsíc</span>
+      <span class="badge">Sleva na poplatníka <b>30 840 Kč</b></span>
+      <span class="badge">Děti a manželka: <b>jen mimo paušál</b></span>
+      <span class="badge">Plátce DPH: <b>paušál nejde</b></span>
+      <span class="badge">Přihlášení do <b>10. 1. 2027</b></span>
+    </div>
+  </section>
+
+  <div class="answer" id="answer" aria-live="polite">
+    <div class="big"><small>Úspora za rok</small><span id="ansBig">—</span></div>
+    <div class="txt" id="ansText">Zadejte svůj roční obrat a druh činnosti.</div>
+  </div>
+
+  <section class="section" id="calc">
+    <h2>Vaše čísla</h2>
+    <p class="sub">Všechny částky jsou za celý kalendářní rok v korunách. Paušální daň se počítá z měsíční zálohy × 12.</p>
+
+    <div class="calc-wrap">
+      <div class="card calc-card">
+        <h2>Zadání</h2>
+        <p class="calc-sub">Výchozí stav: rok 2027, obrat 1 000 000 Kč, ostatní živnost (60 %), bez dětí.</p>
+
+        <div class="field">
+          <label for="year">Zdaňovací období</label>
+          <div class="input-row">
+            <select id="year">
+              <option value="2027" selected>2027 (rozhodujete do 10. 1. 2027)</option>
+              <option value="2026">2026 (vyúčtování za letošní rok)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="revenue">Roční příjmy (obrat) <span class="hint">příjmy ze samostatné činnosti</span></label>
+          <div class="input-row"><input id="revenue" type="number" inputmode="numeric" min="0" step="10000" value="1000000"><span class="unit">Kč / rok</span></div>
+          <div class="chips" data-target="revenue">
+            <button class="chip" data-v="500000" type="button">500 tis.</button>
+            <button class="chip" data-v="1000000" type="button">1 mil.</button>
+            <button class="chip" data-v="1500000" type="button">1,5 mil.</button>
+            <button class="chip" data-v="2000000" type="button">2 mil.</button>
+            <button class="chip" data-v="3000000" type="button">3 mil.</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Druh činnosti a výdajový paušál</label>
+          <div class="radio-row" id="rateGroup">
+            <label class="radio-opt"><input type="radio" name="rate" value="0.8"><span><b>80 % — řemeslná živnost, zemědělství</b><small>zedník, truhlář, kadeřník, automechanik, zemědělec</small></span></label>
+            <label class="radio-opt"><input type="radio" name="rate" value="0.6" checked><span><b>60 % — ostatní živnosti</b><small>volná a vázaná živnost: IT, marketing, obchod, překlady</small></span></label>
+            <label class="radio-opt"><input type="radio" name="rate" value="0.4"><span><b>40 % — jiná samostatná činnost</b><small>svobodná povolání, autorská práva, lékař, advokát, daňový poradce</small></span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="children">Vyživované děti <span class="hint">vlastní, osvojené, v péči</span></label>
+          <div class="input-row">
+            <select id="children">
+              <option value="0" selected>Žádné</option>
+              <option value="1">1 dítě — 15 204 Kč</option>
+              <option value="2">2 děti — 37 524 Kč</option>
+              <option value="3">3 děti — 65 364 Kč</option>
+              <option value="4">4 děti — 93 204 Kč</option>
+              <option value="5">5 dětí — 121 044 Kč</option>
+            </select>
+          </div>
+          <div class="field-note">Daňový bonus se vyplácí, jen když příjmy dosáhnou 149 400 Kč (6× minimální mzda 2027).</div>
+        </div>
+
+        <label class="check"><input type="checkbox" id="vat"><span>Jsem plátce DPH<small>plátce DPH nemůže vstoupit do paušálního režimu</small></span></label>
+        <label class="check"><input type="checkbox" id="employed"><span>Mám příjmy ze zaměstnání (HPP, DPČ)<small>k 1. dni roku vylučuje paušální režim</small></span></label>
+
+        <details class="adv">
+          <summary>Další okolnosti (manželka, skutečné výdaje)</summary>
+
+          <label class="check"><input type="checkbox" id="spouse"><span>Manžel/ka ve společné domácnosti s příjmem do 68 000 Kč<small>sleva 24 840 Kč ročně, jen v běžném režimu</small></span></label>
+
+          <div class="field" style="margin-top:4px">
+            <label for="costs">Skutečné roční výdaje <span class="hint">nepovinné</span></label>
+            <div class="input-row"><input id="costs" type="number" inputmode="numeric" min="0" step="10000" placeholder="např. 250000"><span class="unit">Kč / rok</span></div>
+            <div class="field-note">Když je vyplníte, ukážeme i to, co vám po zaplacení daní a pojistného skutečně zbyde.</div>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="copyBtn" type="button">Zkopírovat výsledek</button>
+          <button class="btn btn-ghost" id="resetBtn" type="button">Výchozí hodnoty</button>
+        </div>
+      </div>
+
+      <div class="card result-card" id="result">
+        <div class="result-head">
+          <div class="rh-label">Výhodnější režim</div>
+          <div class="rh-value" id="resHeadValue">—</div>
+          <div class="rh-sub" id="resHeadSub">—</div>
+          <span class="rh-pill" id="resPill">Rok 2027</span>
+        </div>
+        <div class="result-body">
+          <ul class="kpis">
+            <li class="kpi"><dt>Paušální daň / rok</dt><dd id="kpiPausal">—</dd></li>
+            <li class="kpi"><dt>Výdajové paušály / rok</dt><dd id="kpiRegular">—</dd></li>
+            <li class="kpi"><dt id="kpiDiffLabel">Rozdíl / měsíc</dt><dd id="kpiDiff">—</dd></li>
+          </ul>
+
+          <table class="result-tbl">
+            <thead><tr><th>Položka</th><th class="r">Paušální daň</th><th class="r">Výdajové paušály</th></tr></thead>
+            <tbody id="tblBody"></tbody>
+          </table>
+
+          <div class="callout" id="eligNote" hidden></div>
+          <div class="callout" id="calcNote" hidden></div>
+        </div>
+        <div class="result-foot">
+          <span id="footYear">Rok 2027</span>
+          <span>Počítá se v prohlížeči · žádná data se neodesílají</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Kde se to zlomí</h2>
+    <p class="sub">Stejné zadání, jiný obrat. Orientační přehled v krocích po 10 000 Kč, se zaokrouhlením na tisíce.</p>
+    <div class="tbl-wrap">
+      <table class="srctbl" id="sensTable">
+        <thead><tr><th>Roční obrat</th><th class="r">Paušální daň</th><th class="r">Výdajové paušály</th><th class="r">Rozdíl</th><th>Výhodnější</th></tr></thead>
+        <tbody id="sensBody"></tbody>
+      </table>
+    </div>
+    <p class="field-note" id="sensNote"></p>
+  </section>
+
+  <section class="section prose" id="pravidla">
+    <h2>Pravidla pro rok 2027 (a co platilo v roce 2026)</h2>
+    <p>Paušální daň je jediná platba finančnímu úřadu, která nahradí zálohu na daň z příjmů, důchodové pojištění i zdravotní pojištění. Nahrazuje i daňové přiznání a přehledy — ale jen když zůstanete v mezích zvoleného pásma a splníte všechny podmínky.</p>
+
+    <h3>Měsíční paušální záloha</h3>
+    <div class="tbl-wrap">
+      <table class="srctbl">
+        <thead><tr><th>Pásmo</th><th class="r">Celkem / měsíc</th><th class="r">Daň</th><th class="r">Důchodové</th><th class="r">Zdravotní</th><th class="r">Za rok</th></tr></thead>
+        <tbody>
+          <tr><td><b>I.</b> <small>do 1 mil. Kč vždy, do 1,5 mil. při 60/80 %, do 2 mil. při 80 %</small></td><td class="r"><b>9 661 Kč</b></td><td class="r">100 Kč</td><td class="r">6 073 Kč</td><td class="r">3 488 Kč</td><td class="r">115 932 Kč</td></tr>
+          <tr><td><b>II.</b> <small>do 1,5 mil. Kč vždy, do 2 mil. při 60/80 %</small></td><td class="r"><b>16 745 Kč</b></td><td class="r">4 963 Kč</td><td class="r">8 191 Kč</td><td class="r">3 591 Kč</td><td class="r">200 940 Kč</td></tr>
+          <tr><td><b>III.</b> <small>do 2 mil. Kč bez ohledu na druh činnosti</small></td><td class="r"><b>27 139 Kč</b></td><td class="r">9 320 Kč</td><td class="r">12 527 Kč</td><td class="r">5 292 Kč</td><td class="r">325 668 Kč</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Zálohy se platí do 20. dne každého měsíce, lze je předplatit na více měsíců dopředu. Pro rok 2026 platilo do června v I. pásmu 9 984 Kč a od července 9 162 Kč se zpětnou platností od 1. 1. 2026; vzniklý přeplatek 4 932 Kč se vrací nebo započítává. II. a III. pásmo se v roce 2026 neměnilo.</p>
+
+    <h3>Výdajové paušály a jejich stropy</h3>
+    <div class="tbl-wrap">
+      <table class="srctbl">
+        <thead><tr><th>Druh příjmu</th><th class="r">Paušál</th><th class="r">Nejvyšší výdaje</th><th class="r">Strop se projeví od obratu</th></tr></thead>
+        <tbody>
+          <tr><td>Zemědělství, lesnictví, řemeslné živnosti</td><td class="r">80 %</td><td class="r">1 600 000 Kč</td><td class="r">2 000 000 Kč</td></tr>
+          <tr><td>Ostatní živnostenské podnikání (volné, vázané, koncesované)</td><td class="r">60 %</td><td class="r">1 200 000 Kč</td><td class="r">2 000 000 Kč</td></tr>
+          <tr><td>Jiné příjmy ze samostatné činnosti (svobodná povolání, autorská práva)</td><td class="r">40 %</td><td class="r">800 000 Kč</td><td class="r">2 000 000 Kč</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Čísla, ze kterých kalkulačka počítá</h3>
+    <div class="tbl-wrap">
+      <table class="srctbl">
+        <thead><tr><th>Parametr</th><th class="r">2027</th><th class="r">2026</th><th>Poznámka</th></tr></thead>
+        <tbody>
+          <tr><td>Průměrná mzda pro daně</td><td class="r">51 663 Kč</td><td class="r">48 967 Kč</td><td>nařízení vlády č. 177/2026 Sb.</td></tr>
+          <tr><td>Hranice sazby 23 %</td><td class="r">1 859 868 Kč</td><td class="r">1 762 812 Kč</td><td>36násobek průměrné mzdy</td></tr>
+          <tr><td>Sleva na poplatníka</td><td class="r">30 840 Kč</td><td class="r">30 840 Kč</td><td>2 570 Kč měsíčně</td></tr>
+          <tr><td>Sleva na manželku</td><td class="r">24 840 Kč</td><td class="r">24 840 Kč</td><td>příjem manžela/ky do 68 000 Kč</td></tr>
+          <tr><td>Zvýhodnění na děti</td><td class="r">15 204 / 22 320 / 27 840 Kč</td><td class="r">15 204 / 22 320 / 27 840 Kč</td><td>1., 2., 3. a další dítě</td></tr>
+          <tr><td>Minimální sociální záloha</td><td class="r">5 281 Kč</td><td class="r">5 005 Kč</td><td>29,2 % z 35 % průměrné mzdy</td></tr>
+          <tr><td>Minimální zdravotní záloha</td><td class="r">3 488 Kč</td><td class="r">3 306 Kč</td><td>13,5 % z 50 % průměrné mzdy</td></tr>
+          <tr><td>Maximum sociálního základu</td><td class="r">2 479 824 Kč</td><td class="r">2 350 416 Kč</td><td>48násobek průměrné mzdy</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Podmínky pro vstup do paušálního režimu</h3>
+    <ul>
+      <li>jste OSVČ a nejste plátcem DPH (ani nemáte registrační povinnost k DPH),</li>
+      <li>nejste společníkem veřejné obchodní společnosti ani komplementářem komanditní společnosti,</li>
+      <li>nejste dlužníkem v insolvenčním řízení,</li>
+      <li>k 1. dni roku nevykonáváte činnost, ze které plynou příjmy ze závislé činnosti (výjimkou jsou příjmy daněné srážkovou daní),</li>
+      <li>v předchozím roce jste nepřekročili rozhodné příjmy zvoleného pásma (1, 1,5 nebo 2 miliony Kč).</li>
+    </ul>
+    <p class="small">Do paušálního režimu se vstupuje vždy od 1. ledna (nebo ode dne zahájení činnosti), v průběhu roku zvolené pásmo měnit nelze.</p>
+  </section>
+
+  <section class="section prose" id="terminy">
+    <h2>Termíny, které rozhodují</h2>
+    <p><span class="deadline">10. ledna 2027</span></p>
+    <div class="step"><div class="n">1</div><div class="tx"><b>Oznámení o vstupu do paušálního režimu</b> podejte do 10. ledna 2027. Elektronicky přes portál MOJE daně nebo datovou schránkou (povinně, pokud ji máte zřízenou ze zákona), papírově poštou nebo osobně na podatelně finančního úřadu.</div></div>
+    <div class="step"><div class="n">2</div><div class="tx"><b>Změna pásma</b> (například z II. do I.) se oznamuje do stejného data, tedy do 10. ledna 2027. Oznámení podané po lhůtě je neúčinné a lhůtu nelze vrátit.</div></div>
+    <div class="step"><div class="n">3</div><div class="tx"><b>Vystoupení z paušálního režimu</b> se oznamuje do 10. ledna roku následujícího po roce, na jehož konci chcete skončit. V průběhu roku vystoupit dobrovolně nelze.</div></div>
+    <div class="step"><div class="n">4</div><div class="tx"><b>Zálohy</b> jsou splatné do 20. dne každého měsíce. Kdo začíná podnikat a vstupuje do paušálního režimu, platí první zálohu do 20. dne následujícího měsíce spolu se zálohou za tento měsíc.</div></div>
+    <div class="callout" style="margin-top:16px"><span class="ci">💡</span><span>Kdo podniká jen část roku, platí paušální daň za počet měsíců, ve kterých byl v paušálním režimu. Při přerušení a obnovení činnosti ve stejném roce se do stejného pásma vrací ze zákona.</span></div>
+  </section>
+
+  <section class="section prose faq" id="faq">
+    <h2>Časté otázky</h2>
+    <details><summary>Kolik činí paušální daň v roce 2027?</summary><p>9 661 Kč měsíčně v I. pásmu, 16 745 Kč ve II. a 27 139 Kč ve III. pásmu. V I. pásmu je z toho 100 Kč daň z příjmů, 6 073 Kč důchodové pojištění a 3 488 Kč zdravotní pojištění. Za rok jde o 115 932, 200 940 a 325 668 Kč.</p></details>
+    <details><summary>Do kdy se musím přihlásit?</summary><p>Do 10. ledna 2027, pokud chcete paušální daň platit za rok 2027. Kdo teprve začíná podnikat, podává oznámení nejpozději v den zahájení činnosti.</p></details>
+    <details><summary>Můžu si v paušálním režimu uplatnit děti nebo manželku?</summary><p>Ne. V paušálním režimu nelze uplatnit slevu na poplatníka, slevu na manželku, daňové zvýhodnění na děti ani daňový bonus. Právě proto se u rodin často vyplatí běžný režim s výdajovým paušálem.</p></details>
+    <details><summary>Může být plátce DPH v paušálním režimu?</summary><p>Ne. Plátce DPH ani osoba s registrační povinností k DPH nemůže být poplatníkem v paušálním režimu. Obrat nad 2 000 000 Kč za 12 po sobě jdoucích měsíců zakládá registrační povinnost.</p></details>
+    <details><summary>Vyplatí se paušální daň při vysokých skutečných výdajích?</summary><p>Většinou ne. Paušální daň je pevná a výdaje v ní nehrají roli. Kdo má náklady vyšší než výdajový paušál, uplatní je v daňové evidenci a zaplatí daň z nižšího základu — kalkulačka mu ukazuje jen variantu s paušálními výdaji.</p></details>
+    <details><summary>Jaké jsou stropy výdajových paušálů?</summary><p>1 600 000 Kč u 80 %, 1 200 000 Kč u 60 % a 800 000 Kč u 40 %. Strop se projeví vždy od obratu 2 000 000 Kč, nad ním už se výdaje nezvyšují.</p></details>
+    <details><summary>Jak se počítá pojistné u výdajových paušálů?</summary><p>Sociální pojištění 29,2 % z 55 % dílčího základu daně, minimálně 5 281 Kč měsíčně, maximálně ze základu 2 479 824 Kč ročně. Zdravotní pojištění 13,5 % z 50 % základu, minimálně 3 488 Kč měsíčně, bez stropu.</p></details>
+    <details><summary>Co když překročím příjmy zvoleného pásma?</summary><p>Paušální režim skončí koncem zdaňovacího období a podává se daňové přiznání. Pokud jste zůstali pod limitem vyššího pásma, můžete do 10. ledna podat oznámení o jiné výši paušální daně a doplatit rozdíl — daň zůstane paušální.</p></details>
+    <details><summary>Musím podávat přiznání a přehledy?</summary><p>Ne, při splnění podmínek je daň rovna paušální dani a přiznání ani přehledy pro ČSSZ a zdravotní pojišťovnu se nepodávají. Vedete jen záznamy o příjmech pro prokázání rozhodných příjmů.</p></details>
+    <details><summary>Proč se I. pásmo v roce 2026 snížilo?</summary><p>Novela vrátila od 1. července 2026 minimální vyměřovací základ sociálního pojištění z 40 % na 35 % průměrné mzdy, zpětně od 1. ledna 2026. Záloha klesla z 9 984 Kč na 9 162 Kč a vznikl přeplatek 4 932 Kč.</p></details>
+    <details><summary>Je výhodnější vyšší pásmo, i když do něj nepatřím?</summary><p>Do vyššího pásma můžete vstoupit dobrovolně. Smysl to má, pokud čekáte vyšší příjmy a nechcete na konci roku řešit oznámení o jiné výši paušální daně. Ekonomicky je ale vyšší pásmo vždy dražší.</p></details>
+  </section>
+
+  <section class="section prose" id="zdroje">
+    <h2>Zdroje a poslední kontrola</h2>
+    <ul>
+      <li><a href="https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/pausalni-dan/informace-k-institutu-pausalni-dane-pro-rok" target="_blank" rel="noopener">Finanční správa — Informace k institutu paušální daně pro rok 2025, 2026 a 2027</a> (výše záloh, pásma, lhůty, změna od 1. 7. 2026)</li>
+      <li><a href="https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/pausalni-dan/obecne-informace" target="_blank" rel="noopener">Finanční správa — Paušální daň, obecné informace</a> (podmínky vstupu, rozhodné příjmy)</li>
+      <li><a href="https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/pausalni-dan/dotazy-a-odpovedi/dotazy-a-odpovedi-k-pausalni-dani" target="_blank" rel="noopener">Finanční správa — Dotazy a odpovědi k paušální dani</a> (slevy a zvýhodnění v paušálním režimu)</li>
+      <li><a href="https://www.cssz.gov.cz/zalohy-na-pojistne-na-duchodove-pojisteni" target="_blank" rel="noopener">ČSSZ — Zálohy na pojistné na důchodové pojištění</a> (minimální zálohy, splatnost)</li>
+      <li><a href="https://www.zakonyprolidi.cz/cs/1992-586" target="_blank" rel="noopener">Zákon č. 586/1992 Sb., o daních z příjmů</a> (§ 7 odst. 7, § 7a, § 16, § 35ba, § 35c, § 38l)</li>
+      <li><a href="https://www.zakonyprolidi.cz/cs/2026-177" target="_blank" rel="noopener">Nařízení vlády č. 177/2026 Sb.</a> (průměrná mzda 51 663 Kč pro rok 2027)</li>
+    </ul>
+    <p class="small">Naposledy ověřeno 6. prosince 2026. Kalkulačka je orientační pomůcka, ne daňové poradenství — u nestandardních případů (přerušení činnosti, více druhů příjmů, zahraniční příjmy, ZTP/P) se obraťte na daňového poradce.</p>
+  </section>
+
+  <div class="cta-card">
+    <h3>Další volné kalkulačky pro OSVČ a živnostníky</h3>
+    <p>Paušální daň, výdajové paušály, minimální zálohy a termíny — přehledně a bez registrace. Všechny nástroje labu jsou zdarma a počítají jen ve vašem prohlížeči.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://jwrkh0943-ctrl.github.io/">Otevřít všechny nástroje</a>
+      <a class="btn btn-ghost" href="https://jwrkh0943-ctrl.github.io/privacy.html">Ochrana soukromí</a>
+    </div>
+    <p class="disclosure">Tato stránka neobsahuje affiliate odkazy. Provoz je zdarma, případné reklamy slouží jen k pokrytí nákladů na doménu.</p>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./"><span class="brand-mark">Kč</span><span class="full">Paušál Lab</span></a>
+        <p class="foot-note">Nezávislá kalkulačka pro české OSVČ. Částky vycházejí z oficiálních zdrojů uvedených výše a z právního stavu k 1. 1. 2027.</p>
+        <p class="legal">© 2026 Paušál Lab · Obsah je informativní, nejde o daňové poradenství.</p>
+      </div>
+      <div>
+        <h4>Na této stránce</h4>
+        <ul>
+          <li><a href="#calc">Kalkulačka</a></li>
+          <li><a href="#pravidla">Pravidla 2027</a></li>
+          <li><a href="#terminy">Termíny</a></li>
+          <li><a href="#faq">Časté otázky</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Oficiální zdroje</h4>
+        <ul>
+          <li><a href="https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/pausalni-dan" target="_blank" rel="noopener">Finanční správa</a></li>
+          <li><a href="https://www.cssz.gov.cz/" target="_blank" rel="noopener">ČSSZ</a></li>
+          <li><a href="https://www.zakonyprolidi.cz/cs/1992-586" target="_blank" rel="noopener">Zákon o daních z příjmů</a></li>
+          <li><a href="privacy.html">Ochrana soukromí</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var NB = '\u00A0';
+
+  function fmt(n, unit) {
+    var v = Math.round(Math.abs(n));
+    var s = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, NB);
+    return (n < 0 ? '−' : '') + s + (unit === false ? '' : NB + 'Kč');
+  }
+  function pct(x) { return (x * 100).toFixed(0) + ' %'; }
+
+  function readInputs() {
+    var rateEl = document.querySelector('input[name="rate"]:checked');
+    return {
+      year: +$('year').value,
+      revenue: Math.max(0, +$('revenue').value || 0),
+      rate: rateEl ? +rateEl.value : 0.6,
+      children: +$('children').value || 0,
+      spouse: $('spouse').checked,
+      vat: $('vat').checked,
+      employed: $('employed').checked,
+      actualCosts: $('costs').value === '' ? null : Math.max(0, +$('costs').value || 0)
+    };
+  }
+
+  function render() {
+    var o = readInputs();
+    var c = CZCalc.compute(o);
+    var eligible = c.pausalEligible;
+    var diff = c.diff;
+
+    /* answer */
+    if (!eligible) {
+      $('ansBig').textContent = '—';
+      $('ansText').innerHTML = 'Do paušálního režimu nemůžete vstoupit (' + reasonText(c) + '). Počítáme proto jen běžný režim s výdajovým paušálem ' + pct(c.rate) + ': daň, sociální a zdravotní pojištění celkem <b>' + fmt(c.regularTotal) + '</b> za rok.';
+    } else if (diff > 0) {
+      $('ansBig').textContent = fmt(diff);
+      $('ansText').innerHTML = 'Paušální daň vás vyjde na <b>' + fmt(c.pausalAnnual) + '</b>, výdajové paušály na <b>' + fmt(c.regularTotal) + '</b>. <b>Paušální daň</b> je levnější o <b>' + fmt(diff) + '</b> ročně, tedy <b>' + fmt(diff / 12) + '</b> měsíčně.';
+    } else if (diff < 0) {
+      $('ansBig').textContent = fmt(-diff);
+      $('ansText').innerHTML = 'Paušální daň vás vyjde na <b>' + fmt(c.pausalAnnual) + '</b>, výdajové paušály na <b>' + fmt(c.regularTotal) + '</b>. <b>Výdajové paušály</b> jsou levnější o <b>' + fmt(-diff) + '</b> ročně, tedy <b>' + fmt(-diff / 12) + '</b> měsíčně.';
+    } else {
+      $('ansBig').textContent = '0' + NB + 'Kč';
+      $('ansText').innerHTML = 'Oba režimy vyjdou stejně, <b>' + fmt(c.pausalAnnual) + '</b> za rok.';
+    }
+
+    /* head */
+    var winName = !eligible ? 'Výdajové paušály' : (diff > 0 ? 'Paušální daň' : (diff < 0 ? 'Výdajové paušály' : 'Stejně'));
+    $('resHeadValue').textContent = winName;
+    $('resHeadSub').textContent = !eligible
+      ? 'paušální režim není dostupný'
+      : (diff === 0 ? 'oba režimy vyjdou stejně' : (diff > 0 ? 'ušetříte ' + fmt(diff) + ' ročně' : 'ušetříte ' + fmt(-diff) + ' ročně'));
+    $('resPill').textContent = 'Rok ' + c.year + (eligible ? ' · ' + ['I.', 'II.', 'III.'][c.band - 1] + ' pásmo' : ' · bez paušálu');
+
+    /* kpis */
+    $('kpiPausal').textContent = eligible ? fmt(c.pausalAnnual) : '—';
+    $('kpiRegular').textContent = fmt(c.regularTotal);
+    var kd = $('kpiDiff');
+    if (!eligible || diff === null) { kd.textContent = '—'; kd.className = ''; $('kpiDiffLabel').textContent = 'Rozdíl / měsíc'; }
+    else if (diff === 0) { kd.textContent = '0 Kč'; kd.className = ''; $('kpiDiffLabel').textContent = 'Rozdíl / měsíc'; }
+    else {
+      kd.textContent = (diff > 0 ? '−' : '+') + fmt(Math.abs(diff) / 12, false) + NB + 'Kč';
+      kd.className = diff > 0 ? 'pos' : 'neg';
+      $('kpiDiffLabel').textContent = diff > 0 ? 'Paušální daň ušetří / měsíc' : 'Výdajové paušály ušetří / měsíc';
+    }
+
+    /* table */
+    var rows = [];
+    rows.push(['Režim',
+      eligible ? ['<b>' + ['I.', 'II.', 'III.'][c.band - 1] + ' pásmo</b>', 'záloha ' + fmt(c.pausalMonthly) + ' × 12'] : ['<b>nedostupné</b>', reasonText(c)],
+      ['<b>výdajový paušál ' + pct(c.rate) + '</b>', 'strop ' + fmt(c.cap)]]);
+    rows.push(['Uplatněné výdaje',
+      ['—', 'pevná částka bez ohledu na výdaje'],
+      [fmt(c.deemed), c.revenue * c.rate > c.cap ? 'strop paušálu' : pct(c.rate) + ' z obratu']]);
+    rows.push(['Základ daně (zisk)',
+      ['—', 'paušální daň se z příjmů nepočítá'],
+      [fmt(c.base), c.gross > 0 ? 'obrat − výdaje' : '—']]);
+    rows.push(['Daň z příjmů',
+      eligible ? [fmt(c.pausalTax), '12 × ' + fmt(c.pausalMonthlyTax)] : ['—', '—'],
+      [fmt(c.taxFinal),
+       c.taxFinal < 0 ? 'včetně daňového bonusu na děti'
+         : (c.childCredit > 0 ? 'sleva ' + fmt(c.slevy) + ' + děti ' + fmt(c.childCredit) : 'po slevě ' + fmt(c.slevy))]]);
+    rows.push(['Sociální pojištění',
+      eligible ? [fmt(c.pausalSocial), 'důchodové + politika zaměstnanosti'] : ['—', '—'],
+      [fmt(c.social), c.social === c.socialMin ? 'minimum 12 × ' + fmt(CZCalc.YEARS[c.year].socialMinMonth) : '29,2 % z 55 % zisku']]);
+    rows.push(['Zdravotní pojištění',
+      eligible ? [fmt(c.pausalHealth), '13,5 % z 50 % minima'] : ['—', '—'],
+      [fmt(c.health), c.health === c.healthMin ? 'minimum 12 × ' + fmt(CZCalc.YEARS[c.year].healthMinMonth) : '13,5 % z 50 % zisku']]);
+    rows.push(['Celkem za rok',
+      eligible ? [fmt(c.pausalAnnual), ''] : ['—', ''],
+      [fmt(c.regularTotal), '']]);
+    rows.push(['Měsíčně',
+      eligible ? [fmt(c.pausalAnnual / 12), ''] : ['—', ''],
+      [fmt(c.regularTotal / 12), '']]);
+
+    var html = rows.map(function (r) {
+      var total = r[0] === 'Celkem za rok' || r[0] === 'Měsíčně';
+      return '<tr' + (total ? ' class="total"' : '') + '><td>' + r[0] + '</td>' +
+        '<td class="r">' + r[1][0] + (r[1][1] ? '<small>' + r[1][1] + '</small>' : '') + '</td>' +
+        '<td class="r">' + r[2][0] + (r[2][1] ? '<small>' + r[2][1] + '</small>' : '') + '</td></tr>';
+    }).join('');
+
+    if (c.net) {
+      html += '<tr><td>Čistý výnos po odvodech<small>obrat − skutečné výdaje − odvody</small></td>' +
+        '<td class="r">' + (eligible ? fmt(c.net.pausal) : '—') + '</td>' +
+        '<td class="r">' + fmt(c.net.regular) + '</td></tr>';
+    }
+    $('tblBody').innerHTML = html;
+
+    /* notes */
+    var note = $('eligNote');
+    var notes = [];
+    if (!eligible) {
+      note.hidden = false;
+      note.className = 'callout warn';
+      note.innerHTML = '<span class="ci">⚠️</span><span><b>Paušální režim pro vás není dostupný.</b> ' + reasonLong(c) + '</span>';
+    } else if (c.children > 0 || c.spouse) {
+      note.hidden = false;
+      note.className = 'callout';
+      note.innerHTML = '<span class="ci">👨‍👩‍👧</span><span>V paušálním režimu <b>nelze uplatnit slevu na děti ani na manželku</b>. Kalkulačka to zohledňuje: v paušálním sloupci je proto jen pevná daň 100 Kč a žádné slevy.</span>';
+    } else {
+      note.hidden = true;
+    }
+
+    var cnote = $('calcNote');
+    cnote.hidden = false;
+    var bits = [];
+    bits.push('Daňový základ ' + fmt(c.base) + ' se zaokrouhluje na stokoruny dolů, daň na celé koruny dolů.');
+    if (c.bonusEligible) { bits.push('Daňový bonus na děti se vyplácí, protože obrat přesáhl ' + fmt(CZCalc.YEARS[c.year].bonusMinPrijem) + '.'); }
+    else if (c.childCredit > 0) { bits.push('Daňový bonus se nevyplácí — obrat nedosáhl ' + fmt(CZCalc.YEARS[c.year].bonusMinPrijem) + ' Kč, zvýhodnění jen snížilo daň.'); }
+    if (c.revenue > 2000000) { bits.push('Nad obrat 2 000 000 Kč nelze být v paušálním režimu a od 2 mil. Kč se už výdajový paušál nezvyšuje.'); }
+    if (c.revenue > 2000000 && !c.vat) { bits.push('Pamatujte, že při obratu nad 2 000 000 Kč za 12 měsíců vzniká povinnost registrovat se k DPH.'); }
+    cnote.innerHTML = '<span class="ci">ℹ️</span><span>' + bits.join(' ') + '</span>';
+
+    $('footYear').textContent = 'Rok ' + c.year + ' · sleva ' + fmt(CZCalc.YEARS[c.year].slevaPoplatnik, false) + ' Kč · minimum ' + fmt(CZCalc.YEARS[c.year].socialMinMonth + CZCalc.YEARS[c.year].healthMinMonth) + ' Kč/měsíc';
+
+    renderSens(o);
+  }
+
+  function reasonText(c) {
+    if (c.pausalReason === 'vat') { return 'jste plátce DPH'; }
+    if (c.pausalReason === 'employed') { return 'máte příjmy ze zaměstnání'; }
+    return 'obrat nad 2 000 000 Kč';
+  }
+  function reasonLong(c) {
+    if (c.pausalReason === 'vat') { return 'Plátce DPH (ani osoba s registrační povinností k DPH) nemůže být poplatníkem v paušálním režimu. Zkuste odškrtnout „Jsem plátce DPH“ a uvidíte, jak by to vypadalo bez DPH — pozor, bez registrace k DPH ale podnikat nemůžete.'; }
+    if (c.pausalReason === 'employed') { return 'K 1. dni roku nesmíte vykonávat činnost, ze které plynou příjmy ze závislé činnosti. Příjmy ze zaměstnání tedy paušální režim vylučují.'; }
+    return 'Rozhodné příjmy pro paušální režim jsou nejvýše 2 000 000 Kč. S vyšším obratem podáváte daňové přiznání a uplatníte výdajový paušál (nejvýše do jeho stropu).';
+  }
+
+  function renderSens(o) {
+    var levels = [300000, 400000, 500000, 700000, 900000, 1000000, 1200000, 1500000, 1800000, 2000000, 2500000, 3000000];
+    var html = '';
+    var cur = o.revenue;
+    levels.forEach(function (rev) {
+      var c = CZCalc.compute({ year: o.year, revenue: rev, rate: o.rate, children: o.children, spouse: o.spouse, vat: o.vat, employed: o.employed });
+      var isCur = Math.abs(rev - cur) < 25000;
+      var w = !c.pausalEligible ? 'paušály' : (c.diff > 0 ? 'paušál' : (c.diff < 0 ? 'paušály' : 'stejně'));
+      html += '<tr' + (isCur ? ' class="sens-row-cur"' : '') + '><td>' + fmt(rev) + '</td>' +
+        '<td class="r">' + (c.pausalEligible ? fmt(c.pausalAnnual) : '—') + '</td>' +
+        '<td class="r">' + fmt(c.regularTotal) + '</td>' +
+        '<td class="r">' + (c.pausalEligible ? fmt(c.diff) : '—') + '</td>' +
+        '<td>' + w + '</td></tr>';
+    });
+    $('sensBody').innerHTML = html;
+
+    /* interval where paušální daň wins */
+    var lo = null, hi = null;
+    for (var rev = 0; rev <= 2000000; rev += 10000) {
+      var c = CZCalc.compute({ year: o.year, revenue: rev, rate: o.rate, children: o.children, spouse: o.spouse, vat: o.vat, employed: o.employed });
+      if (c.pausalEligible && c.diff > 0) { if (lo === null) { lo = rev; } hi = rev; }
+    }
+    var txt;
+    if (!o.vat && !o.employed && hi !== null && lo === 0) {
+      txt = 'Při tomto zadání vychází paušální daň levněji při obratu do ' + fmt(hi) + '.';
+    } else if (hi !== null) {
+      txt = 'Při tomto zadání vychází paušální daň levněji zhruba při obratu ' + fmt(lo) + ' až ' + fmt(hi) + '.';
+    } else {
+      txt = 'Při tomto zadání se paušální daň do obratu 2 000 000 Kč nevyplatí — výdajové paušály (nebo slevy) vyjdou levněji.';
+    }
+    $('sensNote').textContent = txt + ' Orientační výpočet, krok 10 000 Kč.';
+  }
+
+  /* events */
+  document.querySelectorAll('.chips').forEach(function (box) {
+    var target = box.getAttribute('data-target');
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip'); if (!b) return;
+      $(target).value = b.getAttribute('data-v');
+      box.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('is-on'); });
+      b.classList.add('is-on');
+      render();
+    });
+  });
+
+  ['year', 'revenue', 'children', 'spouse', 'vat', 'employed', 'costs'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  document.querySelectorAll('input[name="rate"]').forEach(function (r) {
+    r.addEventListener('change', render);
+  });
+
+  $('resetBtn').addEventListener('click', function () {
+    $('year').value = '2027';
+    $('revenue').value = 1000000;
+    $('children').value = '0';
+    $('spouse').checked = false;
+    $('vat').checked = false;
+    $('employed').checked = false;
+    $('costs').value = '';
+    document.querySelector('input[name="rate"][value="0.6"]').checked = true;
+    document.querySelectorAll('.chip').forEach(function (b) { b.classList.remove('is-on'); });
+    render();
+  });
+
+  $('copyBtn').addEventListener('click', function () {
+    var o = readInputs();
+    var c = CZCalc.compute(o);
+    var lines = [
+      'Paušální daň vs. výdajové paušály — rok ' + c.year,
+      'Obrat ' + fmt(c.revenue) + ' · paušál ' + pct(c.rate) + ' · děti: ' + c.children + (c.spouse ? ' · manžel/ka' : ''),
+      c.pausalEligible ? 'Paušální daň (' + ['I.', 'II.', 'III.'][c.band - 1] + ' pásmo): ' + fmt(c.pausalAnnual) + ' / rok' : 'Paušální daň: nedostupná (' + reasonText(c) + ')',
+      'Výdajové paušály: ' + fmt(c.regularTotal) + ' / rok (základ ' + fmt(c.base) + ', daň ' + fmt(c.taxFinal) + ', sociální ' + fmt(c.social) + ', zdravotní ' + fmt(c.health) + ')',
+      c.diff === null ? '' : (c.diff > 0 ? 'Paušální daň ušetří ' + fmt(c.diff) + ' ročně' : 'Výdajové paušály ušetří ' + fmt(-c.diff) + ' ročně'),
+      'Ověřeno 6. 12. 2026 · https://jwrkh0943-ctrl.github.io/cz-calc/'
+    ].filter(Boolean);
+    var text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        var b = $('copyBtn'); b.textContent = 'Zkopírováno';
+        setTimeout(function () { b.textContent = 'Zkopírovat výsledek'; }, 1800);
+      }, function () { window.prompt('Zkopírujte výsledek', text); });
+    } else {
+      window.prompt('Zkopírujte výsledek', text);
+    }
+  });
+
+  /* deep link */
+  var q = new URLSearchParams(location.search);
+  if (q.get('rok')) { $('year').value = q.get('rok'); }
+  if (q.get('obrat')) { $('revenue').value = q.get('obrat'); }
+  if (q.get('pausal')) {
+    var el = document.querySelector('input[name="rate"][value="0.' + q.get('pausal') + '"]');
+    if (el) { el.checked = true; }
+  }
+  if (q.get('deti')) { $('children').value = q.get('deti'); }
+  if (q.get('manzelka') === '1') { $('spouse').checked = true; }
+  if (q.get('dph') === '1') { $('vat').checked = true; }
+  if (q.get('zamestnani') === '1') { $('employed').checked = true; }
+  render();
+})();
+</script>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js"
+  data-lang="cs"
+  data-report-target="#result"
+  data-cta-href="https://jwrkh0943-ctrl.github.io/"
+  data-cta-label="Další volné kalkulačky"
+  data-cta-note="Bez registrace, počítá v prohlížeči"></script>
+<script defer src="https://jwrkh0943-ctrl.github.io/usage.js" data-slug="cz-pausalni-dan" data-lang="cs" data-target="#result"></script>
+</body>
+</html>
