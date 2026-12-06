@@ -489,7 +489,7 @@
       eligible ? [fmt(c.pausalSocial), 'důchodové + politika zaměstnanosti'] : ['—', '—'],
       [fmt(c.social), c.social === c.socialMin ? 'minimum 12 × ' + fmt(CZCalc.YEARS[c.year].socialMinMonth) : '29,2 % z 55 % zisku']]);
     rows.push(['Zdravotní pojištění',
-      eligible ? [fmt(c.pausalHealth), '13,5 % z 50 % minima'] : ['—', '—'],
+      eligible ? [fmt(c.pausalHealth), '12 × ' + fmt(CZCalc.YEARS[c.year].pausal[c.band - 1].health)] : ['—', '—'],
       [fmt(c.health), c.health === c.healthMin ? 'minimum 12 × ' + fmt(CZCalc.YEARS[c.year].healthMinMonth) : '13,5 % z 50 % zisku']]);
     rows.push(['Celkem za rok',
       eligible ? [fmt(c.pausalAnnual), ''] : ['—', ''],
