@@ -533,6 +533,7 @@
     bits.push('Daňový základ ' + fmt(c.base) + ' se zaokrouhluje na stokoruny dolů, daň na celé koruny dolů.');
     if (c.bonusEligible) { bits.push('Daňový bonus na děti se vyplácí, protože obrat přesáhl ' + fmt(CZCalc.YEARS[c.year].bonusMinPrijem) + '.'); }
     else if (c.childCredit > 0) { bits.push('Daňový bonus se nevyplácí — obrat nedosáhl ' + fmt(CZCalc.YEARS[c.year].bonusMinPrijem) + ' Kč, zvýhodnění jen snížilo daň.'); }
+    bits.push('Pásmo počítáme z vámi zadaného obratu; do pásma se vstupuje podle příjmů za předchozí rok, proto si při velkém meziročním rozdílu pásmo zkontrolujte.');
     if (c.revenue > 2000000) { bits.push('Nad obrat 2 000 000 Kč nelze být v paušálním režimu a od 2 mil. Kč se už výdajový paušál nezvyšuje.'); }
     if (c.revenue > 2000000 && !c.vat) { bits.push('Pamatujte, že při obratu nad 2 000 000 Kč za 12 měsíců vzniká povinnost registrovat se k DPH.'); }
     cnote.innerHTML = '<span class="ci">ℹ️</span><span>' + bits.join(' ') + '</span>';
